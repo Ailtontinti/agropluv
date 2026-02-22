@@ -1,0 +1,434 @@
+{
+	"info": {
+		"_postman_id": "agropluvi-api-collection",
+		"name": "AgroPluvi API",
+		"description": "Collection completa da API AgroPluvi para testes no Postman",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set(\"token\", jsonData.token);",
+									"    console.log(\"Token salvo automaticamente!\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"seu@email.com\",\n  \"senha\": \"suasenha\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Faz login e retorna token JWT"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Obter Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"dashboard"
+							]
+						},
+						"description": "Retorna dados agregados do dashboard"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pluviômetros",
+			"item": [
+				{
+					"name": "Listar Pluviômetros",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/pluviometros",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"pluviometros"
+							]
+						},
+						"description": "Lista todos os pluviômetros do usuário"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Pluviômetro",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/pluviometros/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"pluviometros",
+								":id"
+							]
+						},
+						"description": "Obtém um pluviômetro específico"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Pluviômetro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Pluviômetro 1\",\n  \"latitude\": -23.550520,\n  \"longitude\": -46.633308,\n  \"descricao\": \"Descrição opcional\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/pluviometros",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"pluviometros"
+							]
+						},
+						"description": "Cria um novo pluviômetro"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Pluviômetro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Pluviômetro Atualizado\",\n  \"latitude\": -23.550520,\n  \"longitude\": -46.633308,\n  \"descricao\": \"Nova descrição\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/pluviometros/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"pluviometros",
+								":id"
+							]
+						},
+						"description": "Atualiza um pluviômetro existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Pluviômetro",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/pluviometros/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"pluviometros",
+								":id"
+							]
+						},
+						"description": "Deleta um pluviômetro"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Medições",
+			"item": [
+				{
+					"name": "Listar Medições",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/medicoes?pluviometro_id=&data_inicio=&data_fim=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"medicoes"
+							],
+							"query": [
+								{
+									"key": "pluviometro_id",
+									"value": "",
+									"description": "ID do pluviômetro (opcional)"
+								},
+								{
+									"key": "data_inicio",
+									"value": "",
+									"description": "Data início YYYY-MM-DD (opcional)"
+								},
+								{
+									"key": "data_fim",
+									"value": "",
+									"description": "Data fim YYYY-MM-DD (opcional)"
+								}
+							]
+						},
+						"description": "Lista medições com filtros opcionais"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Medição",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/medicoes/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"medicoes",
+								":id"
+							]
+						},
+						"description": "Obtém uma medição específica"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Medição",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pluviometro_id\": 1,\n  \"data\": \"2024-01-15\",\n  \"chuva_mm\": 25.5,\n  \"observacoes\": \"Chuva forte durante a manhã\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/medicoes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"medicoes"
+							]
+						},
+						"description": "Cria uma nova medição"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Medição",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chuva_mm\": 30.0,\n  \"observacoes\": \"Medição atualizada\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/medicoes/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"medicoes",
+								":id"
+							]
+						},
+						"description": "Atualiza uma medição existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Medição",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/medicoes/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"medicoes",
+								":id"
+							]
+						},
+						"description": "Deleta uma medição"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "KML",
+			"item": [
+				{
+					"name": "Exportar KML",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kml/export?data_inicio=&data_fim=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kml",
+								"export"
+							],
+							"query": [
+								{
+									"key": "data_inicio",
+									"value": "",
+									"description": "Data início YYYY-MM-DD (opcional)"
+								},
+								{
+									"key": "data_fim",
+									"value": "",
+									"description": "Data fim YYYY-MM-DD (opcional)"
+								}
+							]
+						},
+						"description": "Exporta dados em formato KML"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
